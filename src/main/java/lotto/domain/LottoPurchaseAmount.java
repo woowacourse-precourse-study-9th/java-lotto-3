@@ -5,17 +5,21 @@ import lotto.exception.LottoException;
 
 public class LottoPurchaseAmount {
     private static final int LOTTO_PRICE = 1_000;
-    private final int UserMoney;
-    private final int purchaseAmount;
+    private final int userMoney;
+    private final int purchaseLottoCount;
 
     private LottoPurchaseAmount(int userMoney) {
-        UserMoney = userMoney;
-        purchaseAmount = userMoney / LOTTO_PRICE;
+        this.userMoney = userMoney;
+        purchaseLottoCount = userMoney / LOTTO_PRICE;
     }
 
     public static LottoPurchaseAmount from(int userMoney){
         validateAmount(userMoney);
         return new LottoPurchaseAmount(userMoney);
+    }
+
+    public int getLottoCount(){
+        return purchaseLottoCount;
     }
 
     private static void validateAmount(int money){
