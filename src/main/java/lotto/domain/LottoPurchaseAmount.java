@@ -22,6 +22,5 @@ public class LottoPurchaseAmount {
         if(money < LOTTO_PRICE || money % LOTTO_PRICE != 0){
             throw new LottoException(LottoErrorMessage.INPUT_MONEY_FAIL_VALIDATE);
         }
-
     }
 }

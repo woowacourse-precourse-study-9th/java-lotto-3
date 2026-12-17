@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import lotto.domain.LottoPurchaseAmount;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -11,6 +12,14 @@ public class LottoController {
         this.inputView = inputView;
         this.outputView = outputView;
     }
+    
+    public void run(){
+        LottoPurchaseAmount lottoPurchaseAmount = readUserLottoAmount();
+    }
 
-
+    private LottoPurchaseAmount readUserLottoAmount() {
+        outputView.printAskPurchaseAmount();
+        int userMoney = inputView.readUserNumber();
+        return LottoPurchaseAmount.from(userMoney);
+    }
 }
