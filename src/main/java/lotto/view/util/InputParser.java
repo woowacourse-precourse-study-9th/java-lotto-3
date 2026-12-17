@@ -1,5 +1,7 @@
 package lotto.view.util;
 
+import java.util.Arrays;
+import java.util.List;
 import lotto.exception.LottoErrorMessage;
 import lotto.exception.LottoException;
 
@@ -13,5 +15,13 @@ public class InputParser {
         } catch (NumberFormatException e) {
             throw new LottoException(LottoErrorMessage.INPUT_NUMBER_OVER_INT);
         }
+    }
+
+    public static List<Integer> parseIntegerList(String numbers){
+
+        return Arrays.stream(numbers.split(","))
+                .mapToInt(InputParser::parseStringToInt)
+                .boxed()
+                .toList();
     }
 }
