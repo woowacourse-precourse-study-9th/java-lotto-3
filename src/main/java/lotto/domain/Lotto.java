@@ -33,8 +33,8 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
-    public int matchLotto(Lotto lotto) {
-        return (int) lotto.numbers.stream()
+    public int matchLotto(List<Integer> lotto) {
+        return (int) lotto.stream()
                 .filter(this::isContain)
                 .count();
     }
