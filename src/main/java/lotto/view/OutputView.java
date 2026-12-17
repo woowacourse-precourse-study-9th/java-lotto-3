@@ -1,6 +1,5 @@
 package lotto.view;
 
-import java.util.Map;
 import java.util.stream.Collectors;
 import lotto.domain.LottoRank;
 import lotto.domain.dto.LottoDto;
@@ -25,7 +24,7 @@ public class OutputView {
         printlnFormatMessage(OutputMessage.PRINT_RETURN_RATE_FORMAT, rate);
     }
 
-    public void printUserParchasedLotto(UserLottoDto dto) {
+    public void printUserPurchasedLotto(UserLottoDto dto) {
         printlnFormatMessage(OutputMessage.PRINT_LOTTO_COUNT_FORMAT, dto.count());
         printlnLottos(dto);
     }
@@ -53,8 +52,8 @@ public class OutputView {
         System.out.println();
     }
 
-    public void printErrorMessage(LottoErrorMessage errorMessage) {
-        System.out.println(errorMessage.getErrorMessage());
+    public void printErrorMessage(String errorMessage) {
+        System.out.println(errorMessage);
     }
 
     private void printlnLottos(UserLottoDto dto) {
