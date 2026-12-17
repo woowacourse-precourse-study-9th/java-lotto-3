@@ -65,7 +65,7 @@ public class Lotto {
         numbers.forEach(Lotto::validateNumberInRange);
     }
 
-    private static void validateNumberInRange(int number) {
+    static void validateNumberInRange(int number) {
         if (number < LOTTO_MIN_NUMBER || LOTTO_MAX_NUMBER < number) {
             throw new LottoException(LottoErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE);
         }
