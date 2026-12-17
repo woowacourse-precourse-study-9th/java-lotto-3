@@ -30,22 +30,23 @@ public class OutputView {
         printlnLottos(dto);
     }
 
-    public void printResult(LottoResultDto resultDto){
+    public void printResult(LottoResultDto resultDto) {
         printlnBlank();
         printlnOutputMessage(OutputMessage.PRINT_WINNING_STATS_COMMENT);
         printlnOutputMessage(OutputMessage.PRINT_THREE_DASH);
-        printlnRankResult(resultDto);
+        resultDto.rankMap().forEach(this::printlnRankCount);
         printlnFormatMessage(OutputMessage.PRINT_RETURN_RATE_FORMAT, resultDto.returnRate());
     }
 
-    private void printlnRankResult(LottoResultDto resultDto) {
-        for(Map.Entry<LottoRank, Integer> rank : resultDto.rankMap().entrySet()){
-            int rankMatchCount = rank.getKey().getMatchCount();
-            int rankWinningAmount = rank.getKey().getWinningAmount();
-            int rankCount = rank.getValue();
+    private void printlnRankCount(LottoRank rank, int count) {
+        printlnFormatMessage(rankFormat(rank), rank.getMatchCount(), rank.getWinningAmount(), count);
+    }
 
-            printlnFormatMessage(OutputMessage.PRINT_LOTTO_RANK_FORMAT, rankMatchCount, rankWinningAmount, rankCount);
+    private OutputMessage rankFormat(LottoRank rank) {
+        if (rank == LottoRank.SECOND) {
+            return OutputMessage.PRINT_LOTTO_BONUS_RANK_FORMAT;
         }
+        return OutputMessage.PRINT_LOTTO_RANK_FORMAT;
     }
 
     public void printlnBlank(){

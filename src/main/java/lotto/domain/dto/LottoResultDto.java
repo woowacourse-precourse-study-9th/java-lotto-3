@@ -1,7 +1,7 @@
 package lotto.domain.dto;
 
-import java.util.EnumMap;
+import java.util.Map;
 import lotto.domain.LottoRank;
 
-public record LottoResultDto(EnumMap<LottoRank, Integer> rankMap, double returnRate) {
+public record LottoResultDto(Map<LottoRank, Integer> rankMap, double returnRate) {
 }
