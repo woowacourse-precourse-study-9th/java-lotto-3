@@ -50,7 +50,7 @@ class LottoTest {
     }
 
     private void assertInvalid(List<Integer> numbers, LottoErrorMessage message) {
-        assertThatThrownBy(() -> new Lotto(numbers))
+        assertThatThrownBy(() -> Lotto.from(numbers))
                 .isInstanceOf(LottoException.class)
                 .hasMessageContaining(message.getErrorMessage());
     }
