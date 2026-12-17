@@ -8,11 +8,9 @@ import lotto.domain.generator.NumberGenerator;
 
 public class UserLottos {
     private final List<Lotto> lottoList;
-    private final NumberGenerator numberGenerator;
 
     private UserLottos(int lottoCount, NumberGenerator numberGenerator) {
-        this.numberGenerator = numberGenerator;
-        lottoList = generateLottoAsAmount(lottoCount);
+        lottoList = generateLottoAsAmount(lottoCount, numberGenerator);
     }
 
     public static UserLottos issue(int lottoCount, NumberGenerator numberGenerator){
@@ -27,7 +25,7 @@ public class UserLottos {
         return new UserLottoDto(lottoDtos, lottoDtos.size());
     }
 
-    private List<Lotto> generateLottoAsAmount(int count){
+    private List<Lotto> generateLottoAsAmount(int count, NumberGenerator numberGenerator){
         List<Lotto> lottos = new ArrayList<>();
 
         for(int i = 0 ; i < count; i++){

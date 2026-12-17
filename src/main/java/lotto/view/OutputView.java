@@ -5,7 +5,6 @@ import lotto.domain.LottoRank;
 import lotto.domain.dto.LottoDto;
 import lotto.domain.dto.LottoResultDto;
 import lotto.domain.dto.UserLottoDto;
-import lotto.exception.LottoErrorMessage;
 
 public class OutputView {
     public void printAskPurchaseAmount() {
@@ -18,10 +17,6 @@ public class OutputView {
 
     public void printAskBonusNumber() {
         printlnOutputMessage(OutputMessage.ASK_BONUS_NUMBER_COMMENT);
-    }
-
-    public void printReturnRate(double rate) {
-        printlnFormatMessage(OutputMessage.PRINT_RETURN_RATE_FORMAT, rate);
     }
 
     public void printUserPurchasedLotto(UserLottoDto dto) {
@@ -48,7 +43,7 @@ public class OutputView {
         return OutputMessage.PRINT_LOTTO_RANK_FORMAT;
     }
 
-    public void printlnBlank(){
+    public void printlnBlank() {
         System.out.println();
     }
 
@@ -69,7 +64,7 @@ public class OutputView {
                 .collect(Collectors.joining(", ", "[", "]"));
     }
 
-    private void printlnString(String message){
+    private void printlnString(String message) {
         System.out.println(message);
     }
 

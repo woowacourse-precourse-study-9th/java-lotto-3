@@ -25,10 +25,10 @@ public class LottoController {
 
     public void run() {
         LottoPurchaseAmount lottoPurchaseAmount = readPurchaseAmount();
-        UserLottos userLottos = generateLottos(lottoPurchaseAmount);
+        UserLottos userLottos = issueLottos(lottoPurchaseAmount);
         printUserLottos(userLottos);
 
-        WinningLotto winningLotto = getWinningLotto();
+        WinningLotto winningLotto = readWinningLotto();
 
         printResult(winningLotto, userLottos, lottoPurchaseAmount);
     }
@@ -43,11 +43,11 @@ public class LottoController {
         return LottoPurchaseAmount.from(userMoney);
     }
 
-    private static UserLottos generateLottos(LottoPurchaseAmount lottoPurchaseAmount) {
+    private static UserLottos issueLottos(LottoPurchaseAmount lottoPurchaseAmount) {
         return UserLottos.issue(lottoPurchaseAmount.getLottoCount(), new LottoNumberGenerator());
     }
 
-    private WinningLotto getWinningLotto() {
+    private WinningLotto readWinningLotto() {
         Lotto winning = retryUntilPass(this::readWinningLottoNumber);
         return retryUntilPass(() -> WinningLotto.from(winning, readBonusNumber()));
     }

@@ -2,7 +2,7 @@ package lotto.domain.generator;
 
 import java.util.List;
 
+@FunctionalInterface
 public interface NumberGenerator {
-
-    public List<Integer> generate();
+    List<Integer> generate();
 }

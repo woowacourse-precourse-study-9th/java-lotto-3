@@ -12,7 +12,7 @@ public enum LottoErrorMessage {
     LOTTO_BONUS_NUMBER_DUPLICATE("당첨 번호에 보너스 번호가 포함되어있습니다.")
     ;
 
-    private static final String ERROR = "[ERORR] ";
+    private static final String ERROR = "[ERROR] ";
     private final String message;
 
     LottoErrorMessage(String message) {

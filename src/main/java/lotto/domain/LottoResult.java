@@ -2,7 +2,6 @@ package lotto.domain;
 
 import java.util.Arrays;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import lotto.domain.dto.LottoResultDto;
@@ -22,7 +21,7 @@ public class LottoResult {
     }
 
     public LottoResultDto getLottoResultDto() {
-        return new LottoResultDto(rankCounts, returnRate);
+        return new LottoResultDto(Map.copyOf(rankCounts), returnRate);
     }
 
     private void rankCountInit() {
