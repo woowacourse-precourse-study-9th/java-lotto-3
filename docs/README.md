@@ -84,12 +84,17 @@
 - [ ] `else`를 사용하지 않는다.
 
 ### 7. 책임 분리
-- controller : 게임의 흐름을 제어
+- controller : 입출력 흐름을 제어
     - `LottoController` : 사용자 입력부터 결과 출력까지의 흐름을 구현한다.
-- Service : 로또 구매의 흐름을 구현
-  - LottoService : 주어진 금액을 입력받아 발행부터 결과를 판정하는 흐름을 구현한다.
 - Domain : 로또 서비스의 구성 객체들을 구현한다.
-  - Lotto : 로또 1장를 책임
-  - UserLottos : 사용자의 구입 금액, 발행 된 로또 및 로또 결과의 책임
+  - Lotto : 로또 1장을 책임
+  - LottoPurchaseAmount : 로또 구매 금액 검증
+  - UserLottos : 사용자에게 발행 된 로또를 책임
   - WinningLotto : 당첨 번호 와 보너스 번호를 책임
-  - 
+  - Rank : 로또 당첨 조건을 책임
+- View : 입출력을 구현
+  - InputView : 입력 기능을 구현 및 기본 검증 책임
+  - OutputView : 출력 책임
+- Exception : 로또 서비스의 예외를 정의
+  - LottoException : 로또 서비스의 예외
+  - LottoErrorMessage : 로또 서비스에서 예외 발생시 사용할 메세지 정의
