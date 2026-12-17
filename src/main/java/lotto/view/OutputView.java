@@ -1,7 +1,10 @@
 package lotto.view;
 
+import java.util.Map;
 import java.util.stream.Collectors;
+import lotto.domain.LottoRank;
 import lotto.domain.dto.LottoDto;
+import lotto.domain.dto.LottoResultDto;
 import lotto.domain.dto.UserLottoDto;
 import lotto.exception.LottoErrorMessage;
 
@@ -19,13 +22,30 @@ public class OutputView {
     }
 
     public void printReturnRate(double rate) {
-        printlnFormatMessage(OutputMessage.PRINT_RETURN_RATE, rate);
+        printlnFormatMessage(OutputMessage.PRINT_RETURN_RATE_FORMAT, rate);
     }
 
     public void printUserParchasedLotto(UserLottoDto dto) {
-        int size = dto.count();
-        printlnFormatMessage(OutputMessage.PRINT_LOTTO_COUNT, size);
+        printlnFormatMessage(OutputMessage.PRINT_LOTTO_COUNT_FORMAT, dto.count());
         printlnLottos(dto);
+    }
+
+    public void printResult(LottoResultDto resultDto){
+        printlnBlank();
+        printlnOutputMessage(OutputMessage.PRINT_WINNING_STATS_COMMENT);
+        printlnOutputMessage(OutputMessage.PRINT_THREE_DASH);
+        printlnRankResult(resultDto);
+        printlnFormatMessage(OutputMessage.PRINT_RETURN_RATE_FORMAT, resultDto.returnRate());
+    }
+
+    private void printlnRankResult(LottoResultDto resultDto) {
+        for(Map.Entry<LottoRank, Integer> rank : resultDto.rankMap().entrySet()){
+            int rankMatchCount = rank.getKey().getMatchCount();
+            int rankWinningAmount = rank.getKey().getWinningAmount();
+            int rankCount = rank.getValue();
+
+            printlnFormatMessage(OutputMessage.PRINT_LOTTO_RANK_FORMAT, rankMatchCount, rankWinningAmount, rankCount);
+        }
     }
 
     public void printlnBlank(){

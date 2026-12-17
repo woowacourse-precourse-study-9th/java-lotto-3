@@ -1,6 +1,11 @@
 package lotto.controller;
 
+import java.util.List;
 import lotto.domain.Lotto;
+import lotto.domain.LottoRank;
+import lotto.domain.LottoResult;
+import lotto.domain.WinningLotto;
+import lotto.domain.dto.LottoResultDto;
 import lotto.domain.generator.LottoNumberGenerator;
 import lotto.domain.LottoPurchaseAmount;
 import lotto.domain.UserLottos;
@@ -21,20 +26,50 @@ public class LottoController {
         UserLottos userLottos = UserLottos.issue(lottoPurchaseAmount.getLottoCount(), new LottoNumberGenerator());
 
         printUserLottos(userLottos);
-        Lotto winning = readWinningLotto();
+        WinningLotto winningLotto = getWinningLotto();
 
-
+        printResult(winningLotto, userLottos, lottoPurchaseAmount);
     }
 
-    private Lotto readWinningLotto() {
+    private void printResult(WinningLotto winningLotto, UserLottos userLottos, LottoPurchaseAmount lottoPurchaseAmount) {
+        LottoResultDto resultDto = getLottoResultDto(winningLotto, userLottos, lottoPurchaseAmount);
+        outputView.printResult(resultDto);
+    }
+
+    private static LottoResultDto getLottoResultDto(WinningLotto winningLotto, UserLottos userLottos,
+                                                    LottoPurchaseAmount lottoPurchaseAmount) {
+        return LottoResult.of(matchLotto(winningLotto, userLottos), lottoPurchaseAmount)
+                .getLottoResultDto();
+    }
+
+    private static List<LottoRank> matchLotto(WinningLotto winningLotto, UserLottos userLottos) {
+        return winningLotto.match(userLottos.getUserLottoDto());
+    }
+
+    private WinningLotto getWinningLotto() {
+        Lotto winning = readWinningLottoNumber();
+        int bonusNumber = readBonusNumber();
+
+        return WinningLotto.from(winning, bonusNumber);
+    }
+
+    private int readBonusNumber() {
+        outputView.printlnBlank();
+        outputView.printAskBonusNumber();
+
+        return inputView.readUserNumber();
+    }
+
+    private Lotto readWinningLottoNumber() {
+        outputView.printlnBlank();
         outputView.printAskWinningNumber();
+
         return Lotto.from(inputView.readUserList());
     }
 
     private void printUserLottos(UserLottos userLottos) {
         outputView.printlnBlank();
         outputView.printUserParchasedLotto(userLottos.getUserLottoDto());
-        outputView.printlnBlank();
     }
 
     private LottoPurchaseAmount readUserLottoAmount() {
