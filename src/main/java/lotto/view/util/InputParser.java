@@ -7,7 +7,7 @@ import lotto.exception.LottoException;
 
 public class InputParser {
 
-    public static final String LIST_DELIMETER = ",";
+    public static final String LIST_DELIMITER = ",";
     public static final int LIST_SPLIT_LIMIT = -1;
 
     private InputParser() {
@@ -23,7 +23,7 @@ public class InputParser {
 
     public static List<Integer> parseIntegerList(String numbers) {
         try {
-            return Arrays.stream(numbers.split(LIST_DELIMETER, LIST_SPLIT_LIMIT))
+            return Arrays.stream(numbers.split(LIST_DELIMITER, LIST_SPLIT_LIMIT))
                     .mapToInt(InputParser::parseStringToInt)
                     .boxed()
                     .toList();
