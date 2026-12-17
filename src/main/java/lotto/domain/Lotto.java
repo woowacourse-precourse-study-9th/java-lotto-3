@@ -33,9 +33,9 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
-    public int matchLotto(List<Integer> lotto) {
-        return (int) lotto.stream()
-                .filter(this::isContain)
+    public int countMatches(Lotto other) {
+        return (int) numbers.stream()
+                .filter(other::isContain)
                 .count();
     }
 

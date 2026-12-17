@@ -71,20 +71,15 @@ public class LottoController {
         outputView.printUserPurchasedLotto(userLottos.getUserLottoDto());
     }
 
-    private void printResult(WinningLotto winningLotto, UserLottos userLottos,
-                             LottoPurchaseAmount lottoPurchaseAmount) {
+    private void printResult(WinningLotto winningLotto, UserLottos userLottos, LottoPurchaseAmount lottoPurchaseAmount) {
         LottoResultDto resultDto = getLottoResultDto(winningLotto, userLottos, lottoPurchaseAmount);
         outputView.printResult(resultDto);
     }
 
-    private LottoResultDto getLottoResultDto(WinningLotto winningLotto, UserLottos userLottos,
-                                             LottoPurchaseAmount lottoPurchaseAmount) {
-        return LottoResult.of(matchLotto(winningLotto, userLottos), lottoPurchaseAmount)
-                .getLottoResultDto();
-    }
+    private LottoResultDto getLottoResultDto(WinningLotto winningLotto, UserLottos userLottos, LottoPurchaseAmount lottoPurchaseAmount) {
+        List<LottoRank> ranks = userLottos.match(winningLotto);
 
-    private List<LottoRank> matchLotto(WinningLotto winningLotto, UserLottos userLottos) {
-        return winningLotto.match(userLottos.getUserLottoDto());
+        return LottoResult.of(ranks, lottoPurchaseAmount).getLottoResultDto();
     }
 
     private <T> T retryUntilPass(Supplier<T> method) {

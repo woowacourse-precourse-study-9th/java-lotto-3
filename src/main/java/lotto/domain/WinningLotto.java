@@ -23,16 +23,11 @@ public class WinningLotto {
         return new WinningLotto(lotto, bonusNumber);
     }
 
-    public List<LottoRank> match(UserLottoDto userLottos){
-        List<LottoRank> rankList =new ArrayList<>();
-        for(LottoDto userLotto : userLottos.lottos()){
-            int count = lotto.matchLotto(userLotto.lotto());
-            boolean bonusMatch = userLotto.lotto().contains(bonusNumber);
+    public LottoRank match(Lotto userLotto) {
+        int matchCount = lotto.countMatches(userLotto);
+        boolean bonusMatch = userLotto.isContain(bonusNumber);
 
-            rankList.add(LottoRank.match(count, bonusMatch));
-        }
-
-        return rankList;
+        return LottoRank.match(matchCount, bonusMatch);
     }
 
     private static void validateBonusNumber(Lotto lotto, int bonusNumber){

@@ -17,6 +17,12 @@ public class UserLottos {
         return new UserLottos(lottoCount, numberGenerator);
     }
 
+    public List<LottoRank> match(WinningLotto winningLotto) {
+        return lottoList.stream()
+                .map(winningLotto::match)
+                .toList();
+    }
+
     public UserLottoDto getUserLottoDto(){
         List<LottoDto> lottoDtos = lottoList.stream()
                 .map(Lotto::getLottoDto)
