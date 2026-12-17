@@ -4,11 +4,11 @@
 ## 📋 기능 목록
 
 ### 1. 입력
-- [ ] 사용자로부터 문자열을 입력받는다.
-- [ ] 사용자로부터 정수를 입력받는다.
+- [x] 사용자로부터 문자열을 입력받는다.
+- [x] 사용자로부터 정수를 입력받는다.
 
 ### 2. 기본 입력 규칙 / 검증
-- [ ] 사용자 입력에 대한 기본 조건을 만족해야한다.
+- [x] 사용자 입력에 대한 기본 조건을 만족해야한다.
     - `null`값이 아니여야 한다.
     - 빈값 혹은 빈칸이 아니여야 한다.
 
@@ -66,7 +66,7 @@
     ```
 - [ ] 수익률을 출력한다.
   - `총 수익률은 62.5%입니다.`
-- [ ] 에러 메세지를 출력한다.
+- [x] 에러 메세지를 출력한다.
   - `[ERROR]` + `message`
 
 ### 5. 예외 처리
@@ -74,7 +74,7 @@
 - [ ] 예외가 발생한 부분부터 다시 입력받는다.
 
 ### 6. 요구 사항
-- [ ] 사용자가 입력하는 값은 `camp.nextstep.edu.missionutils.Console`의 `readLine()`을 활용한다.
+- [x] 사용자가 입력하는 값은 `camp.nextstep.edu.missionutils.Console`의 `readLine()`을 활용한다.
 - [ ] Random 값 추출은 camp.nextstep.edu.missionutils.Randoms의 pickUniqueNumbersInRange()를 활용한다.
 - [ ] `Lotto` 객체를 활용해 구현해야한다.
 - [ ] `depth < 3` 까지만 허용한다.
@@ -84,17 +84,20 @@
 - [ ] `else`를 사용하지 않는다.
 
 ### 7. 책임 분리
-- controller : 입출력 흐름을 제어
+- controller - 입출력 흐름을 제어
     - `LottoController` : 사용자 입력부터 결과 출력까지의 흐름을 구현한다.
-- Domain : 로또 서비스의 구성 객체들을 구현한다.
-  - Lotto : 로또 1장을 책임
-  - LottoPurchaseAmount : 로또 구매 금액 검증
-  - UserLottos : 사용자에게 발행 된 로또를 책임
-  - WinningLotto : 당첨 번호 와 보너스 번호를 책임
-  - Rank : 로또 당첨 조건을 책임
-- View : 입출력을 구현
-  - InputView : 입력 기능을 구현 및 기본 검증 책임
-  - OutputView : 출력 책임
-- Exception : 로또 서비스의 예외를 정의
-  - LottoException : 로또 서비스의 예외
-  - LottoErrorMessage : 로또 서비스에서 예외 발생시 사용할 메세지 정의
+- Domain - 로또 서비스의 구성 객체들을 구현한다.
+  - `Lotto` : 로또 1장을 책임
+  - `LottoPurchaseAmount` : 로또 구매 금액 검증
+  - `UserLottos` : 사용자에게 발행 된 로또를 책임
+  - `WinningLotto` : 당첨 번호 와 보너스 번호를 책임
+  - `Rank` : 로또 당첨 조건을 책임
+- View - 입출력을 구현
+  - `InputView` : 입력 기능을 구현 및 기본 검증 책임
+  - `OutputView` : 출력 책임
+    - util - 검증 도구 및 변환 도구 정의
+      - `InputValidator` : 입력에 대한 기본 검증 기능 구현
+      - `InputParser` : 입력값을 변환하는 기능 구현
+- Exception - 로또 서비스의 예외를 정의
+  - `LottoException` : 로또 서비스의 예외
+  - `LottoErrorMessage` : 로또 서비스에서 예외 발생시 사용할 메세지 정의
