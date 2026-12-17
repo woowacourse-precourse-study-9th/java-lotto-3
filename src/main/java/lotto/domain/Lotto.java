@@ -14,7 +14,14 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = sortAndCopyList(numbers);
+    }
+
+    private List<Integer> sortAndCopyList(List<Integer> numbers) {
+        return List.copyOf(numbers)
+                .stream()
+                .sorted()
+                .toList();
     }
 
     public static Lotto from(List<Integer> numbers) {
