@@ -1,6 +1,6 @@
 package lotto.controller;
 
-import lotto.domain.LottoNumberGenerator;
+import lotto.domain.generator.LottoNumberGenerator;
 import lotto.domain.LottoPurchaseAmount;
 import lotto.domain.UserLottos;
 import lotto.view.InputView;
