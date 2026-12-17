@@ -9,7 +9,7 @@ public class InputParser {
     private InputParser() {
     }
 
-    public static int parseStringToInt(String number){
+    public static int parseStringToInt(String number) {
         try {
             return Integer.parseInt(number);
         } catch (NumberFormatException e) {
@@ -17,11 +17,14 @@ public class InputParser {
         }
     }
 
-    public static List<Integer> parseIntegerList(String numbers){
-
-        return Arrays.stream(numbers.split(","))
-                .mapToInt(InputParser::parseStringToInt)
-                .boxed()
-                .toList();
+    public static List<Integer> parseIntegerList(String numbers) {
+        try {
+            return Arrays.stream(numbers.split(","))
+                    .mapToInt(InputParser::parseStringToInt)
+                    .boxed()
+                    .toList();
+        } catch (RuntimeException e) {
+            throw new LottoException(LottoErrorMessage.INPUT_LIST_PARSE_ERROR);
+        }
     }
 }
