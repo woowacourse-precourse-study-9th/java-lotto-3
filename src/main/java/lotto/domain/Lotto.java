@@ -2,6 +2,7 @@ package lotto.domain;
 
 import java.util.HashSet;
 import java.util.List;
+import lotto.domain.dto.LottoDto;
 import lotto.exception.LottoErrorMessage;
 import lotto.exception.LottoException;
 
@@ -15,6 +16,10 @@ public class Lotto {
     public Lotto(List<Integer> numbers) {
         validate(numbers);
         this.numbers = sortAndCopyList(numbers);
+    }
+
+    public LottoDto getLottoDto(){
+        return new LottoDto(List.copyOf(numbers));
     }
 
     private List<Integer> sortAndCopyList(List<Integer> numbers) {

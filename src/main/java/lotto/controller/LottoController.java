@@ -18,6 +18,16 @@ public class LottoController {
     public void run(){
         LottoPurchaseAmount lottoPurchaseAmount = readUserLottoAmount();
         UserLottos userLottos = UserLottos.issue(lottoPurchaseAmount.getLottoCount(), new LottoNumberGenerator());
+
+        printUserLottos(userLottos);
+        outputView.printAskWinningNumber();
+
+    }
+
+    private void printUserLottos(UserLottos userLottos) {
+        outputView.printlnBlank();
+        outputView.printUserParchasedLotto(userLottos.getUserLottoDto());
+        outputView.printlnBlank();
     }
 
     private LottoPurchaseAmount readUserLottoAmount() {
