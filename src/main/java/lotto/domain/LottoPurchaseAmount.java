@@ -13,17 +13,21 @@ public class LottoPurchaseAmount {
         purchaseLottoCount = userMoney / LOTTO_PRICE;
     }
 
-    public static LottoPurchaseAmount from(int userMoney){
+    public static LottoPurchaseAmount from(int userMoney) {
         validateAmount(userMoney);
         return new LottoPurchaseAmount(userMoney);
     }
 
-    public int getLottoCount(){
+    public int getLottoCount() {
         return purchaseLottoCount;
     }
 
-    private static void validateAmount(int money){
-        if(money < LOTTO_PRICE || money % LOTTO_PRICE != 0){
+    public int getuserMoney() {
+        return userMoney;
+    }
+
+    private static void validateAmount(int money) {
+        if (money < LOTTO_PRICE || money % LOTTO_PRICE != 0) {
             throw new LottoException(LottoErrorMessage.INPUT_MONEY_FAIL_VALIDATE);
         }
     }
