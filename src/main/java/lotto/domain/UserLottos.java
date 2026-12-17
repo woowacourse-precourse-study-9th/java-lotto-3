@@ -27,4 +27,9 @@ public class UserLottos {
 
         return lottos;
     }
+
+    /*public List<Lotto> getLottoList() {
+        return List.copyOf(lottoList);
+    }*/
+
 }
