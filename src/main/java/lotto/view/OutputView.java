@@ -1,8 +1,8 @@
 package lotto.view;
 
+import java.util.List;
 import java.util.stream.Collectors;
 import lotto.domain.LottoRank;
-import lotto.domain.dto.LottoDto;
 import lotto.domain.dto.LottoResultDto;
 import lotto.domain.dto.UserLottoDto;
 
@@ -52,14 +52,14 @@ public class OutputView {
     }
 
     private void printlnLottos(UserLottoDto dto) {
-        for (LottoDto lottoDto : dto.lottos()) {
-            String lotto = dtoToLottoPrintFormat(lottoDto);
+        for (List<Integer> numbers : dto.lottos()) {
+            String lotto = dtoToLottoPrintFormat(numbers);
             printlnString(lotto);
         }
     }
 
-    private String dtoToLottoPrintFormat(LottoDto lottoDto) {
-        return lottoDto.lotto().stream()
+    private String dtoToLottoPrintFormat(List<Integer> numbers) {
+        return numbers.stream()
                 .map(String::valueOf)
                 .collect(Collectors.joining(", ", "[", "]"));
     }

@@ -2,7 +2,6 @@ package lotto.domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import lotto.domain.dto.LottoDto;
 import lotto.domain.dto.UserLottoDto;
 import lotto.domain.generator.NumberGenerator;
 
@@ -24,11 +23,11 @@ public class UserLottos {
     }
 
     public UserLottoDto getUserLottoDto(){
-        List<LottoDto> lottoDtos = lottoList.stream()
+        List<List<Integer>> lottoDtos = lottoList.stream()
                 .map(Lotto::getLottoDto)
                 .toList();
 
-        return new UserLottoDto(lottoDtos, lottoDtos.size());
+        return new UserLottoDto(lottoDtos);
     }
 
     private List<Lotto> generateLottoAsAmount(int count, NumberGenerator numberGenerator){

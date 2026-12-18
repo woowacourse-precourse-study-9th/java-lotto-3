@@ -1,9 +1,5 @@
 package lotto.domain;
 
-import java.util.ArrayList;
-import java.util.List;
-import lotto.domain.dto.LottoDto;
-import lotto.domain.dto.UserLottoDto;
 import lotto.exception.LottoErrorMessage;
 import lotto.exception.LottoException;
 

@@ -1,8 +1,8 @@
 package lotto.domain;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import lotto.domain.dto.LottoDto;
 import lotto.exception.LottoErrorMessage;
 import lotto.exception.LottoException;
 
@@ -18,8 +18,8 @@ public class Lotto {
         this.numbers = sortAndCopyList(numbers);
     }
 
-    public LottoDto getLottoDto(){
-        return new LottoDto(List.copyOf(numbers));
+    public List<Integer> getLottoDto(){
+        return new ArrayList<>(List.copyOf(numbers));
     }
 
     private List<Integer> sortAndCopyList(List<Integer> numbers) {

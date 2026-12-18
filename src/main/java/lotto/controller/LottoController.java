@@ -34,12 +34,13 @@ public class LottoController {
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
-        return retryUntilPass(this::readUserLottoAmount);
+        return retryUntilPass(this::readUserAmount);
     }
 
-    private LottoPurchaseAmount readUserLottoAmount() {
+    private LottoPurchaseAmount readUserAmount() {
         outputView.printAskPurchaseAmount();
         int userMoney = inputView.readUserNumber();
+
         return LottoPurchaseAmount.from(userMoney);
     }
 
@@ -71,12 +72,14 @@ public class LottoController {
         outputView.printUserPurchasedLotto(userLottos.getUserLottoDto());
     }
 
-    private void printResult(WinningLotto winningLotto, UserLottos userLottos, LottoPurchaseAmount lottoPurchaseAmount) {
+    private void printResult(WinningLotto winningLotto, UserLottos userLottos,
+                             LottoPurchaseAmount lottoPurchaseAmount) {
         LottoResultDto resultDto = getLottoResultDto(winningLotto, userLottos, lottoPurchaseAmount);
         outputView.printResult(resultDto);
     }
 
-    private LottoResultDto getLottoResultDto(WinningLotto winningLotto, UserLottos userLottos, LottoPurchaseAmount lottoPurchaseAmount) {
+    private LottoResultDto getLottoResultDto(WinningLotto winningLotto, UserLottos userLottos,
+                                             LottoPurchaseAmount lottoPurchaseAmount) {
         List<LottoRank> ranks = userLottos.match(winningLotto);
 
         return LottoResult.of(ranks, lottoPurchaseAmount).getLottoResultDto();
