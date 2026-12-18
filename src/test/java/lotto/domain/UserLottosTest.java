@@ -1,15 +1,17 @@
 package lotto.domain;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatCode;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
 import lotto.domain.generator.LottoNumberGenerator;
 import lotto.domain.generator.NumberGenerator;
 import lotto.exception.LottoException;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -30,6 +32,18 @@ public class UserLottosTest {
     void 잘못된_값이_들어오면_예외_발생(List<Integer> numbers) {
         NumberGenerator generator = () -> numbers;
         assertThatThrownBy(() -> UserLottos.issue(1, generator)).isInstanceOf(LottoException.class);
+    }
+
+    @Test
+    void 발행한_로또마다_등수를_판정한다() {
+        Iterator<List<Integer>> numbers = List.of(
+                List.of(1, 2, 3, 4, 5, 6),
+                List.of(10, 11, 12, 13, 14, 15)
+        ).iterator();
+        UserLottos userLottos = UserLottos.issue(2, numbers::next);
+        WinningLotto winningLotto = WinningLotto.from(Lotto.from(List.of(1, 2, 3, 4, 5, 6)), 7);
+
+        assertThat(userLottos.match(winningLotto)).containsExactly(LottoRank.FIRST, LottoRank.NONE);
     }
 
     /*@ParameterizedTest
